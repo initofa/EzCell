@@ -1,0 +1,91 @@
+/* EzCell: pelengkap Liquid Glass untuk halaman Laravel (hanya memakai token dari tokens.css). */
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex: 1;
+  min-width: 0;
+}
+.site-nav::-webkit-scrollbar { display: none; }
+
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.nav-user form { margin: 0; }
+
+.screen-pill { text-decoration: none; }
+a.screen-pill:focus-visible { outline: 2px solid var(--focus-color); outline-offset: 2px; }
+
+.alert {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-control);
+  border: 1px solid var(--glass-edge-outer);
+  background: var(--glass-surface-strong);
+  color: var(--ink-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: var(--space-md);
+}
+.alert--success { background: var(--status-success-bg); border-color: var(--status-success-edge); }
+.alert--danger { background: var(--status-danger-bg); border-color: var(--status-danger-edge); }
+.alert--warning { background: var(--status-warning-bg); border-color: var(--status-warning-edge); }
+.alert ul { margin: var(--space-2xs) 0 0 var(--space-md); padding: 0; font-weight: 400; }
+
+.field__error {
+  color: var(--status-danger);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.map-canvas {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  border: 1px solid var(--glass-edge-outer);
+}
+.map-canvas--tall { height: 380px; }
+
+.inline-form { display: inline; margin: 0; }
+.form-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); align-items: center; }
+
+.proof-img {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--glass-divider);
+  background: var(--paper-well);
+}
+
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  cursor: pointer;
+}
+.check-row input { margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0; }
+
+.num-right { text-align: right; font-variant-numeric: tabular-nums; }
+.is-hidden { display: none; }
+.pager { margin-top: var(--space-md); }
+
+.receipt {
+  max-width: 720px;
+  margin-inline: auto;
+}
+.receipt-code { font-size: var(--text-xl); }
+
+.link-reset { color: inherit; text-decoration: none; }
+.link-strong { color: var(--accent-primary); font-weight: 600; }
+
+@media print {
+  .studio-bar, .folio-bar__actions, .x-toast-stack, .btn, .no-print { display: none !important; }
+  .liquid-canvas { display: none; }
+}

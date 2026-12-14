@@ -1,0 +1,219 @@
+/* Hallmark · v2.0.0 · shape: bento-workbench · theme: liquid-glass-ezcell (by request) · genre: modern-minimal · job: book · posture: restrained · hero: stage · nav: floating-capsule · footer: compact-dock · signature: live-k3-fare-and-k1-approval-gate */
+/* Hallmark · pre-emit critique: P5 H5 E5 S5 R5 V5 · weakest: R, initial pass used animated blurred orbs and nested inset boxes; cut orbs and nested boxes for an architectural OKLCH grid and hairline surface-ladder dividers */
+
+:root {
+  /* Typography: Bricolage Grotesque (Display) + Instrument Sans (Body) + IBM Plex Mono (Codes only) */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: clamp(1.45rem, 2.2vw, 1.85rem);
+  --text-hero: clamp(2.1rem, 3.8vw, 3.25rem);
+
+  /* Spacing Scale (strict 4px ladder) */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+
+  /* Concentric Bento Radii */
+  --radius-control: 12px;
+  --radius-tile: 24px;
+  --radius-hero: 32px;
+  --radius-pill: 9999px;
+
+  /* Z-Index Ladder */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* =========================================================================
+     OKLCH COLOUR SYSTEM — Anchor Hue 252deg (Optical Sapphire Liquid Glass)
+     Zero pure #fff / #000; every neutral carries >= 0.008 chroma toward hue 252
+     ========================================================================= */
+  --paper-canvas: oklch(94.8% 0.015 248);
+  --paper-canvas-edge: oklch(91.5% 0.024 246);
+  --paper-grid-line: oklch(72% 0.032 250 / 0.16);
+  --paper-well: oklch(92.6% 0.018 248 / 0.62);
+
+  /* Glass Material Layers */
+  --glass-surface: oklch(98.2% 0.008 248 / 0.64);
+  --glass-surface-strong: oklch(98.8% 0.006 248 / 0.82);
+  --glass-surface-nav: oklch(98.6% 0.008 248 / 0.78);
+  --glass-surface-input: oklch(99% 0.006 248 / 0.84);
+  --glass-surface-tinted: linear-gradient(155deg, oklch(98.6% 0.008 248 / 0.78), oklch(93.8% 0.026 242 / 0.60));
+  --glass-sheen: linear-gradient(140deg, oklch(99.2% 0.005 248 / 0.55) 0%, oklch(99% 0.005 248 / 0) 44%);
+
+  /* Refractive Edges & Shadows (committed edge + crisp optical top specular) */
+  --glass-edge: oklch(99.2% 0.006 248 / 0.92);
+  --glass-edge-outer: oklch(54% 0.045 250 / 0.18);
+  --glass-divider: oklch(45% 0.04 250 / 0.14);
+  --glass-shadow:
+    0 12px 28px -14px oklch(24% 0.06 252 / 0.14),
+    inset 0 1px 0 oklch(99.4% 0.005 248 / 0.95);
+  --glass-shadow-float:
+    0 18px 36px -14px oklch(24% 0.06 252 / 0.20),
+    inset 0 1px 0 oklch(99.5% 0.005 248 / 0.96);
+  --glass-shadow-control:
+    0 4px 12px -4px oklch(24% 0.06 252 / 0.14),
+    inset 0 1px 0 oklch(99.4% 0.005 248 / 0.92);
+
+  --glass-blur: blur(22px) saturate(175%);
+  --glass-blur-heavy: blur(30px) saturate(190%);
+
+  /* High-Contrast Ink Tokens (WCAG AA >= 4.5:1 / AAA 7:1) */
+  --ink-primary: oklch(20% 0.032 252);
+  --ink-secondary: oklch(38% 0.036 252);
+  --ink-muted: oklch(46% 0.032 250);
+  --ink-on-accent: oklch(98.8% 0.006 248);
+  --ink-on-dark: oklch(97.8% 0.008 248);
+  --ink-on-dark-muted: oklch(86% 0.02 246);
+
+  /* Brand Sapphire Signal */
+  --accent-primary: oklch(44% 0.19 256);
+  --accent-primary-deep: oklch(34% 0.185 258);
+  --accent-primary-soft: oklch(52% 0.17 254 / 0.12);
+  --accent-btn-bg: linear-gradient(180deg, oklch(44% 0.19 256), oklch(34% 0.185 258));
+  --accent-btn-shadow:
+    0 10px 22px -8px oklch(44% 0.19 256 / 0.48),
+    inset 0 1px 0 oklch(98% 0.01 248 / 0.42);
+  --focus-color: oklch(46% 0.20 256);
+
+  /* Semantic Status Tokens (AA verified on light & glass) */
+  --status-success: oklch(41% 0.125 162);
+  --status-success-solid: oklch(44% 0.13 162);
+  --status-success-bg: oklch(56% 0.13 162 / 0.14);
+  --status-success-edge: oklch(48% 0.13 162 / 0.34);
+
+  --status-warning: oklch(45% 0.13 62);
+  --status-warning-solid: oklch(52% 0.14 62);
+  --status-warning-bg: oklch(72% 0.15 74 / 0.18);
+  --status-warning-edge: oklch(56% 0.14 66 / 0.36);
+
+  --status-danger: oklch(44% 0.17 24);
+  --status-danger-solid: oklch(46% 0.175 24);
+  --status-danger-bg: oklch(58% 0.18 24 / 0.13);
+  --status-danger-edge: oklch(48% 0.17 24 / 0.34);
+
+  --status-info: oklch(42% 0.13 242);
+  --status-info-bg: oklch(58% 0.14 238 / 0.14);
+  --status-info-edge: oklch(48% 0.14 240 / 0.32);
+
+  /* Deep Sapphire Architectural Panels (QC & Warranty Certificate) */
+  --panel-sapphire-bg: linear-gradient(148deg, oklch(23% 0.065 254), oklch(34% 0.125 252));
+  --panel-sapphire-edge: oklch(88% 0.03 246 / 0.28);
+  --panel-sapphire-pill: oklch(96% 0.015 246 / 0.16);
+  --panel-sapphire-divider: oklch(94% 0.015 246 / 0.22);
+
+  /* Geospatial Map & Radar Surfaces */
+  --map-surface: oklch(90% 0.028 242);
+  --map-water: oklch(78% 0.075 232 / 0.42);
+  --map-block: oklch(82% 0.032 246 / 0.56);
+  --map-road: oklch(98% 0.008 248 / 0.92);
+  --radar-ring: oklch(47% 0.16 254 / 0.24);
+  --radar-sweep: conic-gradient(from 0deg, oklch(56% 0.16 244 / 0.28) 0deg, oklch(56% 0.16 244 / 0) 72deg, transparent 360deg);
+  --pin-shadow: oklch(20% 0.04 252 / 0.28);
+  --modal-scrim: oklch(14% 0.035 254 / 0.48);
+
+  /* Motion Curves & Durations */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 140ms;
+  --dur-short: 220ms;
+  --dur-long: 340ms;
+}
+
+/* Deep Sapphire Liquid Glass Dark Theme */
+[data-theme="dark"] {
+  --paper-canvas: oklch(14.5% 0.024 254);
+  --paper-canvas-edge: oklch(11.5% 0.022 256);
+  --paper-grid-line: oklch(68% 0.05 248 / 0.10);
+  --paper-well: oklch(19.5% 0.032 254 / 0.68);
+
+  --glass-surface: oklch(21% 0.034 254 / 0.68);
+  --glass-surface-strong: oklch(25% 0.038 254 / 0.84);
+  --glass-surface-nav: oklch(18% 0.032 254 / 0.84);
+  --glass-surface-input: oklch(16% 0.028 254 / 0.86);
+  --glass-surface-tinted: linear-gradient(155deg, oklch(24% 0.046 252 / 0.78), oklch(18% 0.034 256 / 0.66));
+  --glass-sheen: linear-gradient(140deg, oklch(88% 0.03 246 / 0.14) 0%, oklch(88% 0.03 246 / 0) 42%);
+
+  --glass-edge: oklch(78% 0.04 248 / 0.24);
+  --glass-edge-outer: oklch(70% 0.05 248 / 0.22);
+  --glass-divider: oklch(74% 0.04 248 / 0.14);
+  --glass-shadow:
+    0 16px 32px -16px oklch(5% 0.02 258 / 0.68),
+    inset 0 1px 0 oklch(88% 0.03 246 / 0.22);
+  --glass-shadow-float:
+    0 22px 44px -14px oklch(5% 0.02 258 / 0.76),
+    inset 0 1px 0 oklch(88% 0.03 246 / 0.26);
+  --glass-shadow-control:
+    0 6px 14px -4px oklch(5% 0.02 258 / 0.54),
+    inset 0 1px 0 oklch(88% 0.03 246 / 0.20);
+
+  --ink-primary: oklch(95.5% 0.01 248);
+  --ink-secondary: oklch(80% 0.026 248);
+  --ink-muted: oklch(71% 0.028 248);
+  --ink-on-accent: oklch(98.5% 0.006 248);
+
+  --accent-primary: oklch(68% 0.165 250);
+  --accent-primary-deep: oklch(36% 0.175 256);
+  --accent-primary-soft: oklch(68% 0.165 250 / 0.18);
+  --accent-btn-bg: linear-gradient(180deg, oklch(44% 0.18 254), oklch(36% 0.175 256));
+  --focus-color: oklch(74% 0.16 248);
+
+  --status-success: oklch(76% 0.13 162);
+  --status-success-solid: oklch(46% 0.13 162);
+  --status-success-bg: oklch(64% 0.13 162 / 0.18);
+  --status-success-edge: oklch(72% 0.13 162 / 0.34);
+
+  --status-warning: oklch(82% 0.13 78);
+  --status-warning-solid: oklch(54% 0.14 68);
+  --status-warning-bg: oklch(74% 0.14 78 / 0.18);
+  --status-warning-edge: oklch(78% 0.13 78 / 0.34);
+
+  --status-danger: oklch(76% 0.15 24);
+  --status-danger-solid: oklch(48% 0.17 24);
+  --status-danger-bg: oklch(62% 0.16 24 / 0.20);
+  --status-danger-edge: oklch(72% 0.15 24 / 0.36);
+
+  --status-info: oklch(76% 0.125 236);
+  --status-info-bg: oklch(64% 0.13 238 / 0.18);
+  --status-info-edge: oklch(72% 0.125 238 / 0.34);
+
+  --map-surface: oklch(18% 0.038 252);
+  --map-water: oklch(42% 0.095 236 / 0.34);
+  --map-block: oklch(28% 0.046 250 / 0.45);
+  --map-road: oklch(66% 0.04 248 / 0.22);
+  --radar-ring: oklch(70% 0.13 244 / 0.28);
+}
+
+/* Reduced Transparency Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-surface: oklch(97.5% 0.008 248);
+    --glass-surface-strong: oklch(98.5% 0.006 248);
+    --glass-surface-nav: oklch(98.5% 0.006 248);
+    --glass-surface-input: oklch(98.5% 0.006 248);
+    --glass-blur: none;
+    --glass-blur-heavy: none;
+  }
+
+  [data-theme="dark"] {
+    --glass-surface: oklch(21% 0.032 254);
+    --glass-surface-strong: oklch(24% 0.036 254);
+    --glass-surface-nav: oklch(18% 0.03 254);
+    --glass-surface-input: oklch(17% 0.028 254);
+  }
+}

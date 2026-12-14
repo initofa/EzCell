@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mockup interaktif EzCell bertema Liquid Glass dengan tata letak Asymmetric Bento Grid untuk delapan layar MVP layanan perbaikan HP dan laptop on-demand." />
+  <title>EzCell: Mockup Liquid Glass Bento Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=IBM+Plex+Mono:wght@600&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Architectural Optical Backdrop -->
+  <div class="liquid-canvas" aria-hidden="true"></div>
+
+  <!-- Floating Liquid Glass Studio Bar -->
+  <header class="studio-bar" aria-label="Navigasi delapan layar mockup EzCell">
+    <div class="studio-bar__inner">
+      <a class="studio-brand" href="#screen-1" data-goto="screen-1" aria-label="Beranda EzCell">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6" y="2" width="12" height="20" rx="3" />
+            <path d="M10 18h4" />
+            <path d="M9.5 9.5 11.5 11.5 14.5 8" />
+          </svg>
+        </span>
+        <span class="studio-brand__name">EzCell</span>
+      </a>
+
+      <nav class="screen-nav" role="tablist" aria-label="Pilih layar MVP">
+        <button class="screen-pill is-active" type="button" role="tab" aria-selected="true" data-screen="screen-1">
+          <span class="screen-pill__num">1</span> Landing
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-2">
+          <span class="screen-pill__num">2</span> Autentikasi
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-3">
+          <span class="screen-pill__num">3</span> Booking
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-4">
+          <span class="screen-pill__num">4</span> Radar
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-5">
+          <span class="screen-pill__num">5</span> Teknisi
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-6">
+          <span class="screen-pill__num">6</span> Diagnosis &amp; QC
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-7">
+          <span class="screen-pill__num">7</span> Tracking
+        </button>
+        <button class="screen-pill" type="button" role="tab" aria-selected="false" data-screen="screen-8">
+          <span class="screen-pill__num">8</span> Garansi &amp; Admin
+        </button>
+      </nav>
+
+      <div class="studio-controls">
+        <button id="toggleViewportBtn" class="chrome-btn" type="button" aria-label="Aktifkan pratinjau ukuran mobile 390 piksel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="6" y="2" width="12" height="20" rx="2.5" />
+            <line x1="12" y1="18" x2="12.01" y2="18" />
+          </svg>
+          <span>Mobile</span>
+        </button>
+        <button id="toggleThemeBtn" class="chrome-btn" type="button" aria-label="Ganti tema terang dan gelap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <span id="themeLabel">Gelap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-stage">
+    <!-- Persistent Running Folio Bar -->
+    <div class="folio-bar">
+      <div>
+        <h1 id="activeScreenTitle" class="folio-bar__title">Landing Page dan Simulasi Tarif Ongkir</h1>
+        <span id="activeRoleMeta" class="folio-bar__meta">Aktor: Publik</span>
+      </div>
+      <div class="folio-bar__actions">
+        <button class="btn btn--glass btn--sm" type="button" data-goto="screen-3">Booking Servis</button>
+        <button class="btn btn--glass btn--sm" type="button" data-goto="screen-2">Masuk atau Daftar</button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         LAYAR 1: LANDING PAGE & SIMULASI TARIF ONGKIR (ASYMMETRIC BENTO)
+         ==================================================================== -->
+    <section id="screen-1" class="screen-panel is-active" aria-labelledby="s1-heading">
+      <div class="bento-grid">
+        <!-- Bento Tile 1 (7 cols): Hero Stage -->
+        <article class="x-glass-card x-glass-card--hero bento-span-7">
+          <div class="stack-md">
+            <h2 id="s1-heading" class="hero-title">Servis HP dan laptop transparan dari teknisi terdekat.</h2>
+            <p class="lead">
+              Setujui rincian biaya sebelum perbaikan berjalan, periksa bukti foto Quality Control, lalu bayar aman via Midtrans dengan sertifikat garansi digital otomatis.
+            </p>
+            <div class="row-wrap">
+              <button class="btn btn--primary" type="button" data-goto="screen-3">Pesan Servis Sekarang</button>
+              <button class="btn btn--glass" type="button" id="ctaRegisterTech">Daftar Mitra Teknisi</button>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="bento-sub-3">
+            <div>
+              <strong class="tabular">Batas 2 order</strong>
+              <p class="muted">Kuota teknisi dikunci agar pengerjaan fokus.</p>
+            </div>
+            <div>
+              <strong class="tabular">Rp0 penalti</strong>
+              <p class="muted">Tolak estimasi diagnosis tanpa biaya batal.</p>
+            </div>
+            <div>
+              <strong class="tabular">Garansi digital</strong>
+              <p class="muted">Terbit otomatis setelah pembayaran lunas.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento Tile 2 (5 cols): Interactive K3 Fare Simulator -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-5">
+          <div>
+            <h3 class="tile-title">Simulasi Tarif Ongkir</h3>
+            <p class="muted">Hitung estimasi ongkos kirim pulang pergi sebelum membuat pesanan.</p>
+          </div>
+
+          <div class="segmented segmented--full" role="group" aria-label="Pilih metode pengantaran">
+            <button type="button" class="segmented__btn is-active" data-sim-method="pickup">Pickup &amp; Delivery</button>
+            <button type="button" class="segmented__btn" data-sim-method="dropoff">Drop-off Workshop</button>
+          </div>
+
+          <div class="field">
+            <div class="row-between">
+              <label class="field__label" for="simDistance">Jarak sekali jalan ke workshop</label>
+              <strong id="simDistanceLabel" class="tabular">4,2&nbsp;km</strong>
+            </div>
+            <input id="simDistance" class="liquid-range" type="range" min="0.5" max="15" step="0.1" value="4.2" />
+            <div class="row-between">
+              <span class="muted">0,5&nbsp;km</span>
+              <span class="muted">Batas radar 15&nbsp;km</span>
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="row-between">
+            <div>
+              <div class="muted">Estimasi ongkir total (PP)</div>
+              <div id="simDeliveryPrice" class="price-hero">Rp13.000</div>
+            </div>
+            <span id="simMethodBadge" class="status-pill status-pill--info">Tarif PP</span>
+          </div>
+          <p id="simFormulaNote" class="muted">Minimal Rp8.000 untuk jarak hingga 2&nbsp;km, lalu Rp3.000 per km dibulatkan ke atas kelipatan Rp500.</p>
+
+          <ul class="ledger-list">
+            <li class="ledger-row">
+              <span class="muted">Biaya layanan platform tetap</span>
+              <strong class="tabular">Rp5.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Waktu pembayaran customer</span>
+              <strong>Setelah foto QC terunggah</strong>
+            </li>
+          </ul>
+
+          <button class="btn btn--glass btn--block" type="button" id="useSimToBooking">
+            Lanjut Booking dengan Jarak Ini
+          </button>
+        </article>
+
+        <!-- Bento Tile 3 (8 cols): 4-Step Operational Flow -->
+        <article class="x-glass-card bento-span-8">
+          <div class="row-between">
+            <h3 class="section-title">Alur Kerja Empat Tahap</h3>
+            <button class="btn btn--glass btn--sm" type="button" data-goto="screen-7">Lihat Contoh Tracking</button>
+          </div>
+          <ol class="step-list">
+            <li>
+              <strong>Booking dan Pin Lokasi</strong>
+              <p class="muted">Pilih kerusakan HP atau laptop, unggah foto kondisi, lalu tentukan pin lokasi atau metode Drop-off.</p>
+            </li>
+            <li>
+              <strong>Radar Teknisi Terverifikasi</strong>
+              <p class="muted">Sistem menyaring mitra online terdekat dengan slot aktif kurang dari dua order.</p>
+            </li>
+            <li>
+              <strong>Approval Gate dan Foto QC</strong>
+              <p class="muted">Teknisi mengirim rincian biaya jasa dan suku cadang. Perbaikan baru dimulai setelah disetujui.</p>
+            </li>
+            <li>
+              <strong>Midtrans dan Garansi Resmi</strong>
+              <p class="muted">Bayar setelah foto hasil QC diverifikasi. E-receipt serta sertifikat garansi aktif otomatis.</p>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Bento Tile 4 (4 cols): Sapphire Trust Block -->
+        <article class="x-glass-card x-glass-card--sapphire bento-span-4">
+          <h3 class="tile-title">Perlindungan Konsumen Tanpa Biaya Tersembunyi</h3>
+          <p class="muted">Seluruh kalkulasi uang dilakukan dalam bilangan bulat Rupiah di sisi server agar nominal tagihan selalu sinkron.</p>
+          <dl class="dl-grid">
+            <div>
+              <dt>Timeout respons</dt>
+              <dd class="tabular">10 menit</dd>
+            </div>
+            <div>
+              <dt>Verifikasi bayar</dt>
+              <dd>Webhook SHA-512</dd>
+            </div>
+            <div>
+              <dt>Dokumen mitra</dt>
+              <dd>Private bucket</dd>
+            </div>
+            <div>
+              <dt>Privasi data</dt>
+              <dd>Patuh UU PDP</dd>
+            </div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 2: AUTENTIKASI MULTI-ROLE & CONSENT UU PDP (BENTO 7/5)
+         ==================================================================== -->
+    <section id="screen-2" class="screen-panel" aria-labelledby="s2-heading">
+      <div class="bento-grid">
+        <article class="x-glass-card bento-span-7">
+          <div>
+            <h2 id="s2-heading" class="section-title">Masuk atau Buat Akun</h2>
+            <p class="muted">Pilih peran Customer atau Mitra Teknisi. Akun Admin hanya dibuat oleh sistem internal.</p>
+          </div>
+
+          <div class="segmented segmented--full" role="tablist" aria-label="Mode autentikasi">
+            <button type="button" class="segmented__btn is-active" data-auth-mode="register">Daftar Baru</button>
+            <button type="button" class="segmented__btn" data-auth-mode="login">Masuk Akun</button>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Peran akun (whitelist publik)</span>
+            <div class="segmented segmented--full" role="group" aria-label="Pilih peran akun">
+              <button type="button" class="segmented__btn is-active" data-auth-role="customer">Customer</button>
+              <button type="button" class="segmented__btn" data-auth-role="teknisi">Mitra Teknisi</button>
+            </div>
+          </div>
+
+          <!-- Google OAuth (Customer only per K8) -->
+          <div id="googleOAuthBlock" class="stack-sm">
+            <button type="button" class="btn btn--glass btn--block" id="googleLoginBtn">
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M21.35 11.1h-9.17v2.92h5.27c-.23 1.48-1.72 4.35-5.27 4.35-3.17 0-5.76-2.63-5.76-5.87s2.59-5.87 5.76-5.87c1.81 0 3.02.77 3.71 1.44l2.53-2.44C16.8 4.1 14.69 3.2 12.18 3.2 7.1 3.2 3 7.3 3 12.5s4.1 9.3 9.18 9.3c5.3 0 8.82-3.72 8.82-8.96 0-.6-.06-1.06-.15-1.74Z"/>
+              </svg>
+              Lanjutkan dengan Google (Khusus Customer)
+            </button>
+            <hr class="rule" />
+          </div>
+
+          <div id="techOAuthNotice" style="display: none;">
+            <strong>Pendaftaran khusus formulir reguler</strong>
+            <p class="muted">Login Google dinonaktifkan untuk Mitra Teknisi karena akun bengkel wajib mengunggah dokumen verifikasi workshop.</p>
+            <hr class="rule" />
+          </div>
+
+          <form id="authForm" class="stack-md">
+            <div class="field" id="authNameField">
+              <label class="field__label" for="authName">Nama lengkap</label>
+              <input id="authName" name="name" class="input" type="text" autocomplete="name" value="Nadia Kusuma" />
+            </div>
+
+            <div class="bento-sub-2">
+              <div class="field">
+                <label class="field__label" for="authEmail">Alamat email</label>
+                <input id="authEmail" name="email" class="input" type="email" autocomplete="email" value="nadia.kusuma@example.com" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="authPhone">Nomor WhatsApp</label>
+                <input id="authPhone" name="phone" class="input" type="tel" autocomplete="tel" value="0812-8841-2209" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="authPass">Kata sandi</label>
+              <input id="authPass" name="password" class="input" type="password" autocomplete="current-password" value="KataSandiAman2026" />
+            </div>
+
+            <!-- Technician Workshop Documents -->
+            <div id="techDocFields" class="stack-md" style="display: none;">
+              <hr class="rule" />
+              <div class="bento-sub-2">
+                <div class="field">
+                  <label class="field__label" for="workshopName">Nama workshop</label>
+                  <input id="workshopName" class="input" type="text" value="Sinar Tech Repair Lab" />
+                </div>
+                <div class="field">
+                  <label class="field__label" for="workshopAddress">Alamat workshop</label>
+                  <input id="workshopAddress" class="input" type="text" value="Jl. Dipatiukur No. 48, Bandung" />
+                </div>
+              </div>
+
+              <div class="field">
+                <span class="field__label">Dokumen verifikasi privat (S3 Private Bucket)</span>
+                <div class="bento-sub-3">
+                  <button type="button" class="upload-zone doc-upload-btn" data-doc="KTP Pemilik">
+                    <div>
+                      <div class="upload-zone__title">Foto KTP</div>
+                      <span class="muted doc-status">Klik unggah</span>
+                    </div>
+                  </button>
+                  <button type="button" class="upload-zone doc-upload-btn" data-doc="Sertifikat Teknisi">
+                    <div>
+                      <div class="upload-zone__title">Sertifikat</div>
+                      <span class="muted doc-status">Klik unggah</span>
+                    </div>
+                  </button>
+                  <button type="button" class="upload-zone doc-upload-btn" data-doc="Foto Workshop">
+                    <div>
+                      <div class="upload-zone__title">Workshop</div>
+                      <span class="muted doc-status">Klik unggah</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mandatory UU PDP Consent -->
+            <label id="pdpConsentBlock" class="row-wrap" style="align-items: flex-start; cursor: pointer;">
+              <input id="pdpCheckbox" type="checkbox" style="margin-top: 4px; width: 18px; height: 18px; flex-shrink: 0;" />
+              <span class="muted" style="flex: 1;">
+                Saya menyetujui pemrosesan data pribadi sesuai <strong>Kebijakan Privasi dan UU PDP</strong>. Waktu persetujuan dicatat pada kolom <code>pdp_consent_at</code>.
+              </span>
+            </label>
+
+            <button type="submit" class="btn btn--primary btn--block" id="authSubmitBtn">
+              Buat Akun Customer
+            </button>
+          </form>
+        </article>
+
+        <!-- Bento Right Column (5 cols): Privacy & Access Control Ledger -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-5">
+          <h3 class="tile-title">Kebijakan Akses dan Privasi</h3>
+          <p class="muted">Kontrol akses berbasis peran (Spatie RBAC) memisahkan hak akses Customer, Teknisi, dan Admin secara ketat.</p>
+          <ul class="ledger-list">
+            <li class="ledger-row" style="flex-direction: column; align-items: flex-start;">
+              <strong>Verifikasi email Google</strong>
+              <span class="muted">Penautan OAuth hanya menerima email Google terverifikasi dan khusus akun Customer untuk mencegah pengambilalihan akun.</span>
+            </li>
+            <li class="ledger-row" style="flex-direction: column; align-items: flex-start;">
+              <strong>Hak penghapusan dan anonimisasi</strong>
+              <span class="muted">Data identitas dapat dianonimisasi kapan saja tanpa merusak integritas laporan transaksi historis.</span>
+            </li>
+            <li class="ledger-row" style="flex-direction: column; align-items: flex-start;">
+              <strong>Streaming berkas terotorisasi</strong>
+              <span class="muted">Dokumen KTP, sertifikat, dan foto perangkat disajikan lewat controller berotorisasi Policy sehingga tautan tidak dapat ditebak publik.</span>
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 3: FORM BOOKING SERVIS & PETA LOKASI (BENTO 7/5)
+         ==================================================================== -->
+    <section id="screen-3" class="screen-panel" aria-labelledby="s3-heading">
+      <div class="bento-grid">
+        <article class="x-glass-card bento-span-7">
+          <div>
+            <h2 id="s3-heading" class="section-title">Form Booking Servis</h2>
+            <p class="muted">Isi informasi perangkat dan kerusakan agar kandidat teknisi menyiapkan peralatan yang sesuai.</p>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Kategori perangkat</span>
+            <div class="segmented segmented--full" role="group" aria-label="Pilih kategori perangkat">
+              <button type="button" class="segmented__btn is-active" data-device-type="HP">Smartphone (HP)</button>
+              <button type="button" class="segmented__btn" data-device-type="Laptop">Laptop</button>
+            </div>
+          </div>
+
+          <div class="bento-sub-2">
+            <div class="field">
+              <label class="field__label" for="damageCategory">Jenis kerusakan</label>
+              <select id="damageCategory" class="select"></select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="deviceModel">Merek dan model perangkat</label>
+              <input id="deviceModel" class="input" type="text" value="iPhone 13 Pro 256GB" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="complaintDesc">Deskripsi keluhan</label>
+            <textarea id="complaintDesc" class="textarea">Layar retak di sisi kanan bawah setelah jatuh, sentuhan kadang tidak responsif di area papan ketik.</textarea>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Foto kondisi kerusakan (maksimal 1 foto privat)</span>
+            <button type="button" class="upload-zone" id="problemPhotoBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span id="problemPhotoTitle" class="upload-zone__title">Unggah atau Ganti Foto Kerusakan</span>
+            </button>
+            <span id="problemPhotoMeta" class="muted">Terlampir: <code>iphone13pro_layar_retak.jpg</code></span>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="row-between">
+            <div>
+              <span class="muted">Estimasi harga dasar kategori</span>
+              <div id="basePriceDisplay" class="kpi-value">Rp1.250.000</div>
+            </div>
+            <p class="muted" style="max-width: 30ch;">Nominal final baru berlaku setelah diagnosis disetujui pada Approval Gate.</p>
+          </div>
+        </article>
+
+        <!-- Bento Right Column (5 cols): Interactive Map & K3 Preview -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-5">
+          <div>
+            <h3 class="tile-title">Lokasi dan Metode Serah Terima</h3>
+            <p class="muted">Klik area peta untuk memindah pin lokasi. Alamat diperbarui via Nominatim OSM.</p>
+          </div>
+
+          <div id="bookingMap" class="interactive-map" role="application" aria-label="Peta interaktif pilih pin lokasi penjemputan">
+            <svg class="map-grid-svg" viewBox="0 0 500 268" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0 184 Q140 160 260 202 T500 170 L500 228 Q350 256 210 228 T0 222 Z" fill="var(--map-water)"/>
+              <rect x="42" y="24" width="90" height="56" rx="10" fill="var(--map-block)"/>
+              <rect x="165" y="20" width="110" height="60" rx="10" fill="var(--map-block)"/>
+              <rect x="315" y="30" width="135" height="50" rx="10" fill="var(--map-block)"/>
+              <rect x="52" y="110" width="118" height="46" rx="10" fill="var(--map-block)"/>
+              <rect x="215" y="106" width="96" height="54" rx="10" fill="var(--map-block)"/>
+              <rect x="348" y="104" width="108" height="48" rx="10" fill="var(--map-block)"/>
+              <path d="M0 94 L500 94 M0 166 L500 166 M148 0 L148 268 M300 0 L300 268" stroke="var(--map-road)" stroke-width="6"/>
+            </svg>
+
+            <div id="mapPin" class="map-pin" style="left: 52%; top: 48%;">
+              <div class="map-pin__head">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/></svg>
+              </div>
+              <div class="map-pin__shadow"></div>
+            </div>
+
+            <div class="map-readout">
+              <div style="min-width: 0;">
+                <div id="mapAddressText" class="upload-zone__title">Jl. Ir. H. Juanda No. 112, Dago, Bandung</div>
+                <div id="mapCoordText" class="muted"><code class="code-id">-6.8914, 107.6132</code> (Nominatim OSM)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="field__label">Metode penyerahan perangkat</span>
+            <div class="segmented segmented--full" role="group" aria-label="Metode penyerahan">
+              <button type="button" class="segmented__btn is-active" data-book-method="pickup">Pickup &amp; Delivery</button>
+              <button type="button" class="segmented__btn" data-book-method="dropoff">Drop-off (Rp0)</button>
+            </div>
+          </div>
+
+          <ul class="ledger-list">
+            <li class="ledger-row">
+              <span class="muted">Jarak ke teknisi terdekat</span>
+              <strong id="bookDistPreview" class="tabular">2,4&nbsp;km</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Estimasi ongkir (K3)</span>
+              <strong id="bookOngkirPreview" class="tabular">Rp8.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Biaya layanan platform</span>
+              <strong class="tabular">Rp5.000</strong>
+            </li>
+          </ul>
+
+          <button type="button" class="btn btn--primary btn--block" id="submitBookingBtn">
+            Cari Teknisi Terdekat
+          </button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 4: RADAR MATCHING & KARTU KANDIDAT TEKNISI (BENTO 5/7)
+         ==================================================================== -->
+    <section id="screen-4" class="screen-panel" aria-labelledby="s4-heading">
+      <div class="bento-grid">
+        <!-- Bento Left (5 cols): Optical Haversine Radar -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-5">
+          <div class="row-between">
+            <h2 id="s4-heading" class="tile-title">Radar Pencarian Haversine</h2>
+            <button type="button" class="btn btn--glass btn--sm" id="pauseRadarBtn">Jeda Radar</button>
+          </div>
+
+          <div class="radar-canvas" id="radarCanvas" aria-label="Visualisasi radar kandidat teknisi terdekat">
+            <div class="radar-ring radar-ring--1"></div>
+            <div class="radar-ring radar-ring--2"></div>
+            <div class="radar-ring radar-ring--3"></div>
+            <div class="radar-sweep" aria-hidden="true"></div>
+            <div class="radar-center" title="Lokasi Anda"></div>
+            <div id="radarBlipsLayer"></div>
+          </div>
+
+          <ul class="ledger-list">
+            <li class="ledger-row">
+              <span class="muted">Perangkat dipesan</span>
+              <strong id="radarDeviceSummary">iPhone 13 Pro 256GB</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Metode antar</span>
+              <strong id="radarMethodSummary">Pickup &amp; Delivery</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Batas respons teknisi (K5)</span>
+              <strong class="tabular">10 menit</strong>
+            </li>
+          </ul>
+        </article>
+
+        <!-- Bento Right (7 cols): Ranked Candidate Ledger -->
+        <article class="x-glass-card bento-span-7">
+          <div class="row-between">
+            <div>
+              <h3 class="section-title">Kandidat Teknisi Terdekat</h3>
+              <p id="radarMatchCount" class="muted">3 kandidat terverifikasi tersedia, diurutkan berdasarkan jarak.</p>
+            </div>
+            <div class="liquid-switch is-on" id="filterSlotSwitch" role="switch" aria-checked="true" tabindex="0">
+              <span class="liquid-switch__track"><span class="liquid-switch__thumb"></span></span>
+              <span class="field__label">Hanya slot tersedia</span>
+            </div>
+          </div>
+
+          <div id="techCandidateList"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 5: DASHBOARD TEKNISI, TOGGLE ONLINE & ORDER MASUK (BENTO)
+         ==================================================================== -->
+    <section id="screen-5" class="screen-panel" aria-labelledby="s5-heading">
+      <div class="bento-grid">
+        <!-- Bento Tile 1 (7 cols): Workshop Identity & Online Control -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-7">
+          <div class="row-between">
+            <div>
+              <h2 id="s5-heading" class="section-title">Sinar Tech Repair Lab</h2>
+              <p class="muted">Jl. Dipatiukur No. 48, Coblong, Bandung</p>
+            </div>
+            <span class="status-pill status-pill--success">Workshop Terverifikasi</span>
+          </div>
+
+          <hr class="rule" />
+
+          <div class="row-between">
+            <div>
+              <strong>Status penerimaan order</strong>
+              <p id="techOnlineSub" class="muted">Aktif tampil di radar customer terdekat.</p>
+            </div>
+            <div class="liquid-switch is-on" id="techOnlineSwitch" role="switch" aria-checked="true" tabindex="0">
+              <span class="liquid-switch__track"><span class="liquid-switch__thumb"></span></span>
+              <strong id="techOnlineLabel">Online</strong>
+            </div>
+          </div>
+        </article>
+
+        <!-- Bento Tile 2 (5 cols): Strict 2-Slot Quota Gauge -->
+        <article class="x-glass-card bento-span-5">
+          <div class="row-between">
+            <h3 class="tile-title">Kuota Order Aktif</h3>
+            <span id="techSlotBadge" class="x-capacity-badge x-capacity-badge--half">Slot 1/2</span>
+          </div>
+          <p class="muted">Dibatasi ketat maksimal dua order aktif dengan <code>lockForUpdate</code> dan batas basis data 0 hingga 2.</p>
+
+          <div class="slot-bars" id="techSlotBars">
+            <div class="slot-bar is-filled"></div>
+            <div class="slot-bar"></div>
+          </div>
+
+          <div class="row-between">
+            <span id="techSlotHint" class="muted">Tersisa 1 slot order baru.</span>
+            <button type="button" class="btn btn--glass btn--sm" id="resetSlotDemoBtn">Reset Demo Slot</button>
+          </div>
+        </article>
+
+        <!-- Bento Tile 3 (5 cols): Incoming Order with K5 Countdown -->
+        <article class="x-glass-card bento-span-5">
+          <div class="row-between">
+            <h3 class="tile-title">Order Masuk</h3>
+            <span class="timer-pill" id="incomingTimerPill">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span id="k5Countdown">09:45</span>
+            </span>
+          </div>
+
+          <div id="incomingOrderCard" class="stack-sm">
+            <div class="row-between">
+              <code class="code-id">ORD-20261212-004</code>
+              <span class="status-pill status-pill--info">Pickup, 2,4&nbsp;km</span>
+            </div>
+            <strong>iPhone 13 Pro 256GB (Ganti LCD Original)</strong>
+            <p class="muted">Customer: Nadia Kusuma, Jl. Ir. H. Juanda No. 112. Estimasi ongkir PP Rp8.000.</p>
+            <div class="row-wrap">
+              <button type="button" class="btn btn--primary btn--sm" id="acceptOrderBtn">Terima Order</button>
+              <button type="button" class="btn btn--danger-soft btn--sm" id="rejectIncomingBtn">Tolak</button>
+            </div>
+          </div>
+
+          <p id="incomingEmptyMsg" class="muted" style="display: none;">
+            Belum ada order baru menunggu respons. Pesanan masuk akan tampil saat status Online dan slot di bawah dua.
+          </p>
+        </article>
+
+        <!-- Bento Tile 4 (7 cols): Active Repairs Queue -->
+        <article class="x-glass-card bento-span-7">
+          <div class="row-between">
+            <h3 class="tile-title">Order Aktif Dikerjakan</h3>
+            <span class="muted">Buka form diagnosis atau unggah bukti QC</span>
+          </div>
+          <div id="activeTechOrdersList" class="ledger-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 6: FORM DIAGNOSIS, RINCIAN BIAYA & UPLOAD QC (BENTO 7/5)
+         ==================================================================== -->
+    <section id="screen-6" class="screen-panel" aria-labelledby="s6-heading">
+      <div class="bento-grid">
+        <article class="x-glass-card bento-span-7">
+          <div class="row-between">
+            <div>
+              <h2 id="s6-heading" class="section-title">Diagnosis dan Rincian Biaya</h2>
+              <p class="muted">Order <code id="diagOrderCode">ORD-20261212-001</code> untuk iPhone 13 Pro 256GB (Nadia Kusuma)</p>
+            </div>
+            <span id="diagApprovalBadge" class="status-pill status-pill--warning">Menunggu persetujuan</span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="diagNote">Catatan hasil pengecekan teknis</label>
+            <textarea id="diagNote" class="textarea">Panel OLED dan digitizer retak di sudut kanan bawah. Fleksibel Face ID aman dan normal. Disarankan penggantian modul layar OLED Grade A lengkap dengan seal tahan debu.</textarea>
+          </div>
+
+          <div class="bento-sub-2">
+            <div class="field">
+              <label class="field__label" for="inputServiceFee">Biaya jasa teknisi (Rp)</label>
+              <input id="inputServiceFee" class="input tabular" type="number" min="0" step="5000" value="250000" />
+            </div>
+            <div class="field">
+              <label class="field__label" for="inputSparepartFee">Biaya suku cadang (Rp)</label>
+              <input id="inputSparepartFee" class="input tabular" type="number" min="0" step="5000" value="1050000" />
+            </div>
+          </div>
+
+          <hr class="rule" />
+
+          <ul class="ledger-list">
+            <li class="ledger-row">
+              <span class="muted">Subtotal jasa dan suku cadang</span>
+              <strong id="k1SubTotal" class="tabular">Rp1.300.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Ongkos kirim pulang pergi</span>
+              <strong id="k1Delivery" class="tabular">Rp8.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Biaya layanan platform tetap</span>
+              <strong class="tabular">Rp5.000</strong>
+            </li>
+            <li class="ledger-row ledger-row--total">
+              <span>Total tagihan customer</span>
+              <span id="k1TotalAmount" class="tabular">Rp1.313.000</span>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Komisi platform: floor(10% kali jasa) tambah Rp5.000</span>
+              <strong id="k1PlatformFee" class="tabular">Rp30.000</strong>
+            </li>
+            <li class="ledger-row">
+              <strong>Pendapatan bersih teknisi</strong>
+              <strong id="k1TechEarning" class="tabular" style="color: var(--status-success);">Rp1.283.000</strong>
+            </li>
+          </ul>
+
+          <button type="button" class="btn btn--primary btn--block" id="sendEstimationBtn">
+            Ajukan ke Approval Gate Customer
+          </button>
+        </article>
+
+        <!-- Bento Right (5 cols): Approval Guard & QC Photo Proof -->
+        <article class="x-glass-card x-glass-card--sapphire bento-span-5">
+          <div>
+            <h3 class="tile-title">Progres Perbaikan dan Bukti QC</h3>
+            <p class="muted">Perbaikan dilarang dimulai sebelum estimasi disetujui oleh customer.</p>
+          </div>
+
+          <div id="qcGateGuard" class="stack-md">
+            <span class="status-pill status-pill--on-dark">Terkunci oleh Approval Gate</span>
+            <p class="muted">Sistem memeriksa <code>approval_status = approved</code> sebelum mengaktifkan unggahan foto Quality Control.</p>
+            <button type="button" class="btn btn--glass btn--block" id="quickApproveFromTech">
+              Buka Layar 7 untuk Persetujuan
+            </button>
+          </div>
+
+          <div id="qcUploadSection" class="stack-md" style="display: none;">
+            <div class="row-between">
+              <span class="status-pill status-pill--on-dark">Quality Control</span>
+              <code id="qcTimestamp">Belum diunggah</code>
+            </div>
+            <div>
+              <strong id="qcPhotoLabel">Unggah Foto Hasil Perbaikan</strong>
+              <p class="muted">Syarat wajib sebelum tombol “Bayar Sekarang” aktif pada layar pelanggan.</p>
+            </div>
+
+            <button type="button" class="btn btn--glass btn--block" id="uploadQcBtn">
+              Unggah Foto Bukti QC
+            </button>
+
+            <button type="button" class="btn btn--glass btn--block" id="confirmDeviceReturnedBtn" disabled>
+              Konfirmasi Perangkat Dikembalikan
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 7: TRACKING 6 STATUS, APPROVAL GATE & CHECKOUT SNAP (BENTO)
+         ==================================================================== -->
+    <section id="screen-7" class="screen-panel" aria-labelledby="s7-heading">
+      <div class="bento-grid">
+        <!-- Bento Top Rail (12 cols): 6-Step Optical Stepper -->
+        <article class="x-glass-card bento-span-12">
+          <div class="row-between">
+            <div>
+              <h2 id="s7-heading" class="section-title">Pelacakan Pesanan</h2>
+              <p class="muted">Kode <code id="trackOrderCode">ORD-20261212-001</code> ditangani oleh <strong id="trackTechName">Sinar Tech Repair Lab</strong></p>
+            </div>
+            <span id="trackCurrentBadge" class="status-pill status-pill--warning">Diproses (Approval Gate)</span>
+          </div>
+
+          <div class="x-status-stepper" aria-label="Enam tahapan status pesanan">
+            <div class="stepper-line" aria-hidden="true">
+              <div id="stepperFill" class="stepper-line__fill" style="transform: scaleX(0.6);"></div>
+            </div>
+            <ol class="stepper-list" id="statusStepperList">
+              <li class="stepper-item is-done" data-step="0">
+                <span class="stepper-node">1</span>
+                <span class="stepper-label">Diajukan</span>
+              </li>
+              <li class="stepper-item is-done" data-step="1">
+                <span class="stepper-node">2</span>
+                <span class="stepper-label">Dikonfirmasi</span>
+              </li>
+              <li class="stepper-item is-done" data-step="2">
+                <span class="stepper-node">3</span>
+                <span class="stepper-label">Dijemput atau Diantar</span>
+              </li>
+              <li class="stepper-item is-current" data-step="3">
+                <span class="stepper-node">4</span>
+                <span class="stepper-label">Diproses</span>
+              </li>
+              <li class="stepper-item" data-step="4">
+                <span class="stepper-node">5</span>
+                <span class="stepper-label">Selesai</span>
+              </li>
+              <li class="stepper-item" data-step="5">
+                <span class="stepper-node">6</span>
+                <span class="stepper-label">Bergaransi</span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="row-wrap">
+            <span class="muted">Pratinjau cepat status:</span>
+            <button type="button" class="btn btn--glass btn--sm" data-set-state="DIPROSES_A">Tahap A (Approval)</button>
+            <button type="button" class="btn btn--glass btn--sm" data-set-state="DIPROSES_B">Tahap B (Siap Bayar)</button>
+            <button type="button" class="btn btn--glass btn--sm" data-set-state="BERGARANSI">Bergaransi</button>
+            <button type="button" class="btn btn--danger-soft btn--sm" data-set-state="DIBATALKAN">Dibatalkan</button>
+          </div>
+        </article>
+
+        <!-- Bento Left (7 cols): Approval Gate & Midtrans Checkout -->
+        <article class="x-glass-card x-glass-card--tinted bento-span-7">
+          <div class="row-between">
+            <h3 class="tile-title">Approval Gate: Rincian Biaya</h3>
+            <span id="approvalStatusPill" class="status-pill status-pill--warning">Menunggu persetujuan</span>
+          </div>
+
+          <div>
+            <strong>Catatan diagnosis teknisi</strong>
+            <p id="trackDiagNote" class="muted">Panel OLED dan digitizer retak di sudut kanan bawah. Fleksibel Face ID aman dan normal. Disarankan penggantian modul layar OLED Grade A lengkap dengan seal tahan debu.</p>
+          </div>
+
+          <ul class="ledger-list">
+            <li class="ledger-row">
+              <span class="muted">Biaya jasa perbaikan</span>
+              <strong id="trackServiceFee" class="tabular">Rp250.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Biaya suku cadang</span>
+              <strong id="trackSparepartFee" class="tabular">Rp1.050.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Ongkos kirim pulang pergi</span>
+              <strong id="trackDeliveryFee" class="tabular">Rp8.000</strong>
+            </li>
+            <li class="ledger-row">
+              <span class="muted">Biaya layanan platform</span>
+              <strong class="tabular">Rp5.000</strong>
+            </li>
+            <li class="ledger-row ledger-row--total">
+              <span>Total tagihan</span>
+              <span id="trackTotalFee" class="tabular">Rp1.313.000</span>
+            </li>
+          </ul>
+
+          <div id="approvalActions" class="row-wrap">
+            <button type="button" class="btn btn--primary" id="approveEstimationBtn">Setujui Estimasi</button>
+            <button type="button" class="btn btn--danger-soft" id="rejectEstimationBtn">Tolak Tanpa Penalti</button>
+          </div>
+
+          <div id="cancelledNotice" style="display: none;">
+            <hr class="rule" />
+            <strong style="color: var(--status-danger);">Pesanan Dibatalkan Tanpa Penalti (K6)</strong>
+            <p class="muted">Estimasi biaya ditolak. Perangkat dijadwalkan kembali ke pelanggan, dan slot kuota teknisi dilepas setelah pengembalian dikonfirmasi.</p>
+          </div>
+
+          <div id="paymentSection" class="stack-md" style="display: none;">
+            <hr class="rule" />
+            <div class="row-between">
+              <div>
+                <strong>Bukti Foto QC Terverifikasi</strong>
+                <p class="muted">Layar OLED dan True Tone berfungsi normal (<code>qc_iphone13pro_ok.jpg</code>).</p>
+              </div>
+              <span class="status-pill status-pill--success">QC Lolos</span>
+            </div>
+            <button type="button" class="btn btn--primary btn--block" id="openSnapBtn">
+              Bayar Sekarang via Midtrans Snap
+            </button>
+          </div>
+
+          <div id="paidReadySection" class="row-between" style="display: none;">
+            <div>
+              <strong style="color: var(--status-success);">Pembayaran Lunas (Webhook SHA-512)</strong>
+              <p class="muted">E-receipt dan sertifikat garansi digital Anda telah diterbitkan.</p>
+            </div>
+            <button type="button" class="btn btn--glass btn--sm" data-goto="screen-8">Buka Sertifikat Garansi</button>
+          </div>
+        </article>
+
+        <!-- Bento Right (5 cols): Audit Log Timeline -->
+        <article class="x-glass-card bento-span-5">
+          <h3 class="tile-title">Riwayat Audit Status</h3>
+          <div id="auditLogList" class="ledger-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         LAYAR 8: E-RECEIPT, SERTIFIKAT GARANSI, ULASAN & PUSAT ADMIN
+         ==================================================================== -->
+    <section id="screen-8" class="screen-panel" aria-labelledby="s8-heading">
+      <div class="stack-md">
+        <div class="row-between">
+          <div>
+            <h2 id="s8-heading" class="section-title">Garansi Digital dan Pusat Admin</h2>
+            <p class="muted">Beralih antara tampilan pelanggan pasca-servis dan panel kontrol Admin.</p>
+          </div>
+          <div class="segmented" role="tablist" aria-label="Pilih sub-tampilan Layar 8">
+            <button type="button" class="segmented__btn is-active" data-s8-tab="customer-receipt">E-Receipt &amp; Garansi</button>
+            <button type="button" class="segmented__btn" data-s8-tab="admin-panel">Pusat Admin</button>
+          </div>
+        </div>
+
+        <!-- SUB-TAB A: CUSTOMER E-RECEIPT, WARRANTY & REVIEW -->
+        <div id="s8CustomerView" class="bento-grid">
+          <!-- Bento Tile (7 cols): Official Sapphire Warranty Certificate -->
+          <article class="x-glass-card x-glass-card--sapphire bento-span-7">
+            <div class="row-between">
+              <span class="status-pill status-pill--on-dark">Sertifikat Garansi Resmi</span>
+              <code class="code-id">WRT-EZC-2026-8841</code>
+            </div>
+            <div>
+              <h3 class="section-title">Garansi Servis 30 Hari</h3>
+              <p class="muted">iPhone 13 Pro 256GB, penggantian modul layar OLED Grade A beserta kalibrasi sentuhan.</p>
+            </div>
+            <dl class="dl-grid">
+              <div>
+                <dt>Pemilik perangkat</dt>
+                <dd>Nadia Kusuma</dd>
+              </div>
+              <div>
+                <dt>Berlaku hingga</dt>
+                <dd>11 Januari 2027</dd>
+              </div>
+              <div>
+                <dt>Mitra workshop</dt>
+                <dd>Sinar Tech Repair Lab</dd>
+              </div>
+              <div>
+                <dt>Status garansi</dt>
+                <dd>Aktif terverifikasi</dd>
+              </div>
+            </dl>
+          </article>
+
+          <!-- Bento Tile (5 cols): E-Receipt Digital -->
+          <article class="x-glass-card bento-span-5">
+            <div class="row-between">
+              <h3 class="tile-title">E-Receipt Digital</h3>
+              <span class="status-pill status-pill--success">Lunas</span>
+            </div>
+            <ul class="ledger-list">
+              <li class="ledger-row"><span class="muted">Nomor pesanan</span><code>ORD-20261212-001</code></li>
+              <li class="ledger-row"><span class="muted">Midtrans Order ID</span><code id="receiptMidtransId">ORD-20261212-001</code></li>
+              <li class="ledger-row"><span class="muted">Biaya jasa</span><strong id="receiptService" class="tabular">Rp250.000</strong></li>
+              <li class="ledger-row"><span class="muted">Suku cadang</span><strong id="receiptSparepart" class="tabular">Rp1.050.000</strong></li>
+              <li class="ledger-row"><span class="muted">Ongkos kirim (PP)</span><strong id="receiptDelivery" class="tabular">Rp8.000</strong></li>
+              <li class="ledger-row"><span class="muted">Biaya layanan</span><strong class="tabular">Rp5.000</strong></li>
+              <li class="ledger-row ledger-row--total"><span>Total dibayar</span><span id="receiptTotal" class="tabular">Rp1.313.000</span></li>
+            </ul>
+            <div class="row-wrap">
+              <button type="button" class="btn btn--glass btn--sm" id="openComplaintModalBtn">Ajukan Komplain</button>
+              <button type="button" class="btn btn--danger-soft btn--sm" id="openPdpDeleteModalBtn">Anonimisasi Akun</button>
+            </div>
+          </article>
+
+          <!-- Bento Tile (12 cols): Rating & Review -->
+          <article class="x-glass-card bento-span-12">
+            <div class="row-between">
+              <h3 class="tile-title">Rating dan Ulasan Pelanggan</h3>
+              <strong id="starLabel">5 dari 5 (Sangat memuaskan)</strong>
+            </div>
+            <div class="star-row" id="starRow" role="radiogroup" aria-label="Pilih rating bintang">
+              <button type="button" class="star-btn is-lit" data-star="1" aria-label="1 bintang"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn is-lit" data-star="2" aria-label="2 bintang"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn is-lit" data-star="3" aria-label="3 bintang"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn is-lit" data-star="4" aria-label="4 bintang"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+              <button type="button" class="star-btn is-lit" data-star="5" aria-label="5 bintang"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></button>
+            </div>
+            <div class="field">
+              <label class="field__label" for="reviewTextarea">Ulasan Anda</label>
+              <textarea id="reviewTextarea" class="textarea">Rincian biaya jelas sejak awal, pengerjaan layar rapi, foto QC dikirim tepat waktu sebelum pembayaran.</textarea>
+            </div>
+            <div>
+              <button type="button" class="btn btn--primary" id="submitReviewBtn">Kirim Ulasan</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- SUB-TAB B: ADMIN OPERATIONS BENTO -->
+        <div id="s8AdminView" class="bento-grid" style="display: none;">
+          <article class="x-glass-card bento-span-3">
+            <span class="muted">Total order (sampel)</span>
+            <div class="kpi-value">148</div>
+            <span class="muted">Nol pelanggaran kuota</span>
+          </article>
+          <article class="x-glass-card bento-span-3">
+            <span class="muted">Nilai transaksi kotor</span>
+            <div class="kpi-value">Rp112.450.000</div>
+            <span class="muted">Integer Rupiah server</span>
+          </article>
+          <article class="x-glass-card bento-span-3">
+            <span class="muted">Komisi platform (K1)</span>
+            <div class="kpi-value">Rp4.865.000</div>
+            <span class="muted">10% jasa tambah Rp5.000</span>
+          </article>
+          <article class="x-glass-card bento-span-3">
+            <span class="muted">Antrean verifikasi mitra</span>
+            <div id="adminPendingCount" class="kpi-value">2</div>
+            <span class="muted">Menunggu tinjauan KTP</span>
+          </article>
+
+          <!-- Bento (5 cols): Pending Technician Verification -->
+          <article class="x-glass-card bento-span-5">
+            <h3 class="tile-title">Verifikasi Dokumen Mitra</h3>
+            <div id="adminVerifyList" class="ledger-list"></div>
+          </article>
+
+          <!-- Bento (7 cols): Live Technician Quota Monitor -->
+          <article class="x-glass-card bento-span-7">
+            <h3 class="tile-title">Monitor Kuota Aktif Teknisi</h3>
+            <div class="glass-table-wrap">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Workshop</th>
+                    <th>Status</th>
+                    <th>Kuota aktif</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuotaBody"></tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Bento (12 cols): Complaints Resolution Table -->
+          <article class="x-glass-card bento-span-12">
+            <h3 class="tile-title">Pusat Komplain dan Sengketa</h3>
+            <div class="glass-table-wrap">
+              <table class="glass-table">
+                <thead>
+                  <tr>
+                    <th>Kode order</th>
+                    <th>Pelapor</th>
+                    <th>Kendala</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminComplaintsBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mobile Bottom Dock -->
+    <nav class="mobile-dock" aria-label="Navigasi cepat mobile">
+      <button type="button" class="mobile-dock__btn is-active" data-goto="screen-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        Beranda
+      </button>
+      <button type="button" class="mobile-dock__btn" data-goto="screen-3">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        Booking
+      </button>
+      <button type="button" class="mobile-dock__btn" data-goto="screen-4">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/></svg>
+        Radar
+      </button>
+      <button type="button" class="mobile-dock__btn" data-goto="screen-7">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Tracking
+      </button>
+      <button type="button" class="mobile-dock__btn" data-goto="screen-8">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Garansi
+      </button>
+    </nav>
+  </main>
+
+  <!-- Modal: Midtrans Snap Checkout -->
+  <div id="snapModal" class="x-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="snapModalTitle">
+    <div class="x-modal">
+      <div class="row-between">
+        <div>
+          <h3 id="snapModalTitle" class="tile-title">Midtrans Snap Checkout</h3>
+          <span class="muted">ID pembayaran: <code id="snapOrderIdLabel">ORD-20261212-001</code></span>
+        </div>
+        <button type="button" class="chrome-btn" data-close-modal="snapModal" aria-label="Tutup modal pembayaran">Tutup</button>
+      </div>
+
+      <hr class="rule" />
+
+      <div class="row-between">
+        <span class="muted">Total pembayaran</span>
+        <strong id="snapAmountLabel" class="kpi-value">Rp1.313.000</strong>
+      </div>
+
+      <fieldset class="field" style="border: 0; padding: 0; margin: 0;">
+        <legend class="field__label">Pilih metode pembayaran</legend>
+        <div class="ledger-list">
+          <label class="ledger-row" style="cursor: pointer;">
+            <span><strong>QRIS</strong> (Instan semua dompet digital)</span>
+            <input type="radio" name="snapPayMethod" value="qris" checked />
+          </label>
+          <label class="ledger-row" style="cursor: pointer;">
+            <span><strong>BCA Virtual Account</strong> (Verifikasi otomatis)</span>
+            <input type="radio" name="snapPayMethod" value="bca_va" />
+          </label>
+          <label class="ledger-row" style="cursor: pointer;">
+            <span><strong>GoPay atau ShopeePay</strong></span>
+            <input type="radio" name="snapPayMethod" value="gopay" />
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="stack-sm">
+        <button type="button" class="btn btn--primary btn--block" id="simulateSnapSuccessBtn">
+          Konfirmasi Bayar (Simulasi Webhook SHA-512)
+        </button>
+        <button type="button" class="btn btn--glass btn--block" id="simulateSnapRetryBtn">
+          Simulasi Token Kedaluwarsa (Suffix K7)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Form Komplain (K9) -->
+  <div id="complaintModal" class="x-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="complaintModalTitle">
+    <div class="x-modal">
+      <div class="row-between">
+        <h3 id="complaintModalTitle" class="tile-title">Ajukan Komplain atau Klaim Garansi</h3>
+        <button type="button" class="chrome-btn" data-close-modal="complaintModal" aria-label="Tutup modal komplain">Tutup</button>
+      </div>
+      <div class="field">
+        <label class="field__label" for="complaintText">Detail kendala perangkat</label>
+        <textarea id="complaintText" class="textarea" placeholder="Jelaskan kendala yang ditemukan setelah perbaikan..."></textarea>
+      </div>
+      <button type="button" class="btn btn--primary btn--block" id="submitComplaintBtn">Kirim ke Pusat Komplain</button>
+    </div>
+  </div>
+
+  <!-- Modal: Anonimisasi Akun UU PDP -->
+  <div id="pdpDeleteModal" class="x-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pdpModalTitle">
+    <div class="x-modal">
+      <div class="row-between">
+        <h3 id="pdpModalTitle" class="tile-title">Hapus dan Anonimisasi Akun</h3>
+        <button type="button" class="chrome-btn" data-close-modal="pdpDeleteModal" aria-label="Tutup modal anonimisasi">Tutup</button>
+      </div>
+      <p class="muted">
+        Sesuai UU PDP, nama, email, nomor telepon, dan alamat Anda dianonimisasi pada kolom <code>anonymized_at</code> dan <code>deleted_at</code> tanpa merusak catatan keuangan historis.
+      </p>
+      <div class="stack-sm">
+        <button type="button" class="btn btn--danger-soft btn--block" id="confirmPdpDeleteBtn">Konfirmasi Anonimisasi Data</button>
+        <button type="button" class="btn btn--glass btn--block" data-close-modal="pdpDeleteModal">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="x-toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
