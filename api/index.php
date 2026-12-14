@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+$_SERVER['VERCEL'] = $_ENV['VERCEL'] = '1';
+
 // Vercel's filesystem is read-only outside /tmp; ensure Laravel writable paths exist.
 foreach ([
     '/tmp/storage/app/private',
