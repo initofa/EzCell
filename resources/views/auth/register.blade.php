@@ -1,7 +1,10 @@
 <x-layouts.app title="Daftar Customer" heading="Buat Akun Customer" meta="Aktor: Publik">
     <div class="bento-grid">
         <x-glass-card span="7">
-            <a class="btn btn--glass btn--block" href="{{ route('google.redirect') }}">Daftar dengan Google (khusus Customer)</a>
+            <a class="btn btn--glass btn--block" href="{{ route('google.redirect') }}">
+                <x-google-icon />
+                <span>Daftar dengan Google (khusus Customer)</span>
+            </a>
             <hr class="rule" />
             <form method="POST" action="{{ route('register.store') }}" class="stack-md">
                 @csrf

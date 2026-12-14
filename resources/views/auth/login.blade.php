@@ -12,7 +12,10 @@
             <hr class="rule" />
 
             <div class="stack-sm">
-                <a class="btn btn--glass btn--block" href="{{ route('google.redirect') }}">Lanjutkan dengan Google (khusus Customer)</a>
+                <a class="btn btn--glass btn--block" href="{{ route('google.redirect') }}">
+                    <x-google-icon />
+                    <span>Lanjutkan dengan Google (khusus Customer)</span>
+                </a>
                 <p class="muted">Belum punya akun? <a class="link-strong" href="{{ route('register') }}">Daftar sebagai Customer</a> atau <a class="link-strong" href="{{ route('register.technician') }}">daftar mitra teknisi</a>.</p>
             </div>
         </x-glass-card>

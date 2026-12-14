@@ -3,6 +3,7 @@ import Alpine from 'alpinejs';
 import { api, rupiah, kmFmt, csrfToken } from './api';
 import { pinMap } from './map';
 import { radar } from './matching';
+import { initImageCompression } from './image-compress';
 
 /**
  * EzCell front-end: Blade + Alpine.js + Leaflet.js. Semua kalkulasi uang dilakukan di backend (API);
@@ -141,3 +142,4 @@ Alpine.data('radar', radar);
 
 window.Alpine = Alpine;
 Alpine.start();
+initImageCompression();

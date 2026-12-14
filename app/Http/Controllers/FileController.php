@@ -8,7 +8,7 @@ use App\Models\ServiceOrder;
 use App\Models\TechnicianDocument;
 use App\Services\PrivateFileService;
 use Illuminate\Support\Facades\Gate;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * R12: satu-satunya pintu ke berkas privat. URL tidak dapat ditebak & selalu lewat Policy.
@@ -19,7 +19,7 @@ class FileController extends Controller
     {
     }
 
-    public function orderPhoto(ServiceOrder $order, string $kind): StreamedResponse
+    public function orderPhoto(ServiceOrder $order, string $kind): Response
     {
         abort_unless(in_array($kind, ['problem', 'qc'], true), 404);
         Gate::authorize('viewFiles', $order);
@@ -30,7 +30,7 @@ class FileController extends Controller
         return $this->files->response($path);
     }
 
-    public function technicianDocument(TechnicianDocument $document): StreamedResponse
+    public function technicianDocument(TechnicianDocument $document): Response
     {
         $user = request()->user();
         $document->load('profile');

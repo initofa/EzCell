@@ -16,7 +16,7 @@ class UploadQcRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'qc_photo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'qc_photo' => ['required', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

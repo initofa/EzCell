@@ -25,7 +25,7 @@ class StoreServiceOrderRequest extends FormRequest
             'pickup_address' => ['required', 'string', 'max:500'],
             'pickup_lat' => ['required', 'numeric', 'between:-90,90'],
             'pickup_lng' => ['required', 'numeric', 'between:-180,180'],
-            'problem_photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'problem_photo' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
         ];
     }
 }

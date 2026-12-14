@@ -1,15 +1,48 @@
 /* EzCell: pelengkap Liquid Glass untuk halaman Laravel (hanya memakai token dari tokens.css). */
 
+.studio-bar__inner {
+  display: grid;
+  grid-template-columns: minmax(max-content, 1fr) minmax(0, auto) minmax(max-content, 1fr);
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.studio-brand {
+  justify-self: start;
+}
+
 .site-nav {
   display: flex;
   align-items: center;
+  justify-content: center;
+  justify-content: safe center;
+  justify-self: center;
   gap: var(--space-xs);
   overflow-x: auto;
   scrollbar-width: none;
-  flex: 1;
+  max-width: 100%;
   min-width: 0;
 }
 .site-nav::-webkit-scrollbar { display: none; }
+
+.studio-controls {
+  justify-self: end;
+}
+
+@media (max-width: 768px) {
+  .studio-bar__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .site-nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    justify-content: safe center;
+  }
+}
 
 .nav-user {
   display: flex;

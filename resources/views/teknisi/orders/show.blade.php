@@ -118,7 +118,7 @@
                 @endif
                 <form method="POST" action="{{ route('teknisi.progress.store', $order) }}" enctype="multipart/form-data" class="stack-md">
                     @csrf
-                    <x-field name="qc_photo" label="{{ $order->qc_photo ? 'Ganti foto QC' : 'Unggah foto hasil perbaikan' }}" type="file" required accept=".jpg,.jpeg,.png,.webp" hint="Mengunggah foto QC menandai perbaikan selesai dan membuka tombol bayar customer." />
+                    <x-field name="qc_photo" label="{{ $order->qc_photo ? 'Ganti foto QC' : 'Unggah foto hasil perbaikan' }}" type="file" required accept=".jpg,.jpeg,.png,.webp" hint="Maksimal 2 MB (dikompresi otomatis). Mengunggah foto QC menandai perbaikan selesai dan membuka tombol bayar customer." />
                     <button class="btn btn--primary" type="submit">{{ $order->qc_photo ? 'Perbarui Foto QC' : 'Unggah dan Tandai Siap Dibayar' }}</button>
                 </form>
             </x-glass-card>

@@ -41,7 +41,7 @@
                         <textarea id="f-complaint_description" name="complaint_description" class="textarea" rows="4" required minlength="10">{{ old('complaint_description') }}</textarea>
                     </div>
 
-                    <x-field name="problem_photo" label="Foto kerusakan (opsional)" type="file" accept=".jpg,.jpeg,.png,.webp" hint="JPG, PNG, atau WebP, maksimal 4 MB. Disimpan privat." />
+                    <x-field name="problem_photo" label="Foto kerusakan (opsional)" type="file" accept=".jpg,.jpeg,.png,.webp" hint="JPG, PNG, atau WebP, maksimal 2 MB (dikompresi otomatis). Disimpan privat." />
                 </div>
             </x-glass-card>
 

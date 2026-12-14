@@ -41,11 +41,11 @@
                         </li>
                     @endforeach
                 </ul>
-                <p class="muted">Unggah ulang hanya jika ingin mengganti. Dokumen yang diganti setelah penolakan akan diajukan verifikasi ulang.</p>
+                <p class="muted">Unggah ulang hanya jika ingin mengganti. Maksimal 1,2 MB per berkas (gambar dikompresi otomatis). Dokumen yang diganti setelah penolakan akan diajukan verifikasi ulang.</p>
                 <div class="bento-sub-3">
-                    <x-field name="doc_ktp" label="Ganti KTP" type="file" accept=".jpg,.jpeg,.png,.pdf" />
-                    <x-field name="doc_sertifikat" label="Ganti sertifikat" type="file" accept=".jpg,.jpeg,.png,.pdf" />
-                    <x-field name="doc_foto_workshop" label="Ganti foto workshop" type="file" accept=".jpg,.jpeg,.png,.pdf" />
+                    <x-field name="doc_ktp" label="Ganti KTP" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+                    <x-field name="doc_sertifikat" label="Ganti sertifikat" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" />
+                    <x-field name="doc_foto_workshop" label="Ganti foto workshop" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" />
                 </div>
                 <button class="btn btn--primary" type="submit">Simpan Perubahan</button>
             </x-glass-card>

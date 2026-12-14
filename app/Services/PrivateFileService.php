@@ -7,7 +7,7 @@ namespace App\Services;
 use Illuminate\Contracts\Filesystem\Filesystem;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Symfony\Component\HttpFoundation\Response;
 
 /**
  * R1/R12: semua unggahan disimpan di disk PRIVAT dan hanya disajikan lewat controller berotorisasi.
@@ -43,10 +43,22 @@ final class PrivateFileService
         return $path !== null && $path !== '' && $this->disk()->exists($path);
     }
 
-    public function response(string $path): StreamedResponse
+    public function response(string $path): Response
     {
+        $diskName = (string) config('ezcell.private_disk', 'local');
         /** @var \Illuminate\Filesystem\FilesystemAdapter $disk */
         $disk = $this->disk();
+
+        // Di produksi (Supabase S3), arahkan ke signed URL agar tidak memakan limit/bandwidth fungsi Vercel.
+        if (config("filesystems.disks.{$diskName}.driver") === 's3') {
+            try {
+                return redirect()->away($disk->temporaryUrl($path, now()->addMinutes(5)), 302, [
+                    'Cache-Control' => 'private, no-store',
+                ]);
+            } catch (\Throwable) {
+                // Fallback ke streaming jika endpoint S3 tidak mendukung presigned URL.
+            }
+        }
 
         return $disk->response($path, null, [
             'Cache-Control' => 'private, max-age=300',

@@ -40,11 +40,11 @@
 
             <x-glass-card span="12">
                 <h2 class="section-title">Dokumen Verifikasi</h2>
-                <p class="muted">Disimpan di penyimpanan privat dan hanya dapat dilihat Admin. Format JPG, PNG, atau PDF, maksimal 4 MB.</p>
+                <p class="muted">Disimpan di penyimpanan privat dan hanya dapat dilihat Admin. Format JPG, PNG, WebP, atau PDF, maksimal 1,2 MB per berkas (gambar dikompresi otomatis).</p>
                 <div class="bento-sub-3">
-                    <x-field name="doc_ktp" label="Foto KTP" type="file" required accept=".jpg,.jpeg,.png,.pdf" />
-                    <x-field name="doc_sertifikat" label="Sertifikat keahlian" type="file" required accept=".jpg,.jpeg,.png,.pdf" />
-                    <x-field name="doc_foto_workshop" label="Foto workshop" type="file" required accept=".jpg,.jpeg,.png,.pdf" />
+                    <x-field name="doc_ktp" label="Foto KTP" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" />
+                    <x-field name="doc_sertifikat" label="Sertifikat keahlian" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" />
+                    <x-field name="doc_foto_workshop" label="Foto workshop" type="file" required accept=".jpg,.jpeg,.png,.webp,.pdf" />
                 </div>
                 <hr class="rule" />
                 <x-pdp-consent />

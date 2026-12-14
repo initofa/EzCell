@@ -15,7 +15,7 @@ class UpdateTechnicianLocationRequest extends FormRequest
 
     public function rules(): array
     {
-        $doc = ['nullable', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:4096'];
+        $doc = ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:1200'];
 
         return [
             'workshop_name' => ['required', 'string', 'max:150'],

@@ -16,7 +16,7 @@ class RegisterTechnicianRequest extends FormRequest
 
     public function rules(): array
     {
-        $doc = ['required', 'file', 'mimes:jpg,jpeg,png,pdf', 'max:4096'];
+        $doc = ['required', 'file', 'mimes:jpg,jpeg,png,webp,pdf', 'max:1200'];
 
         return [
             'name' => ['required', 'string', 'max:120'],
